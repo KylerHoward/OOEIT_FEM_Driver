@@ -109,8 +109,8 @@ function sigma_GT = Create_GT_Images_Filled(nodes, organ_faces, organ_nodes, lun
             under = zeros(2,1);    
             for row = 1:length(E_heights)       
                 C          = cell2mat(plot_sigma{row}(:,2:end));
-                over(row)  = any(C>sig_max);
-                under(row) = any(C<sig_min);
+                over(row)  = any(C>sig_max, 'all');
+                under(row) = any(C<sig_min, 'all');
             end
             if any(over)
                 fprintf(2,"Conductivity values are higher than set color range\n")
