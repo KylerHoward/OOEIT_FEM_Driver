@@ -35,7 +35,7 @@ flags.const_zeta      = 0; % Decide if you want a constant contact impedance (1)
 flags.save_Uall       = 0; % Decide if you want to save Uall (1) or not (0) to save storage space
 
 % Video settings
-flags.make_video  = 1;              % Decide if you want to make a video (1), or a single frame (0)
+flags.make_video  = 0;              % Decide if you want to make a video (1), or a single frame (0)
 flags.num_breaths = 1;              % Number of breaths to simulate. Default is 1
 flags.breath_rate = 20;             % Breath rate in breaths per minute / 44 / 20
 flags.heart_rate  = 98;            % heart  rate in beats   per minute / 120 / 98
@@ -64,10 +64,10 @@ flags.permutations = {{10, 0.125, 0.000};... Regular Baby Inspiration
 
 % Conductivity Settings
 flags.set_complex     = 0; % Choice of complex (1) or real (0) conductivities
-flags.const_body      = 0; % Decide if you want a solid/constant body (1) or not (0)
+flags.const_body      = 0; % Decide if you want a solid/constant body, and if so what value (default 0.4). (0) for not constant. Default is 0.
 flags.permute_conds   = 0; % Decide if you want random conds (1) or not (0)
 % Following settings only apply if flags.do_conditions is 0
-flags.max_inspiration = 0.15; % Decide if the lungs should be at inspiration (1), expiration (0), or somewhere in-between. Also controls esoph in esoph_intubate.
+flags.max_inspiration = 0.85; % Decide if the lungs should be at inspiration (1), expiration (0), or somewhere in-between. Also controls esoph in esoph_intubate.
 flags.cardiac_cycle   = 1;   % Decide if the heart should be at diastole (1), systole (0), or somewhere in-between
 flags.lung_range      = 0.125; % Decide what percentage of inspiration range you are okay with. Default is 0.25/25%
 flags.esoph_range     = 0.125; % Decide what percentage of inspiration range for the lungs for esoph intubation
@@ -85,7 +85,7 @@ flags.plot_volts      = 1; % Plotting of nodal voltages
 flags.plot_heart      = 1; % Plot heart BCs
 flags.plot_breath     = 1; % Plot the breathing and cardiac curves
 flags.fixed_range     = 1; % Set GT plots to be a standard range
-flags.plot_diff       = 1; % Plot the difference of the ground truths
+flags.plot_diff       = 0; % Plot the difference of the ground truths
 
 flags.CP_choice       = 1; % Choice of current pattern for patches
     % 1: Standard pattern
@@ -99,14 +99,14 @@ flags.E_choice        = 5; % Choice of Electrode configuration
     % 6: Custom electrodes
 
 % Custom Electrode Settings
-flags.E_type          = "belt";   % Choice between "patch" and "belt"
-flags.E_shape         = "circle"; % Choice between "circle" and "rectangle"
+flags.E_type          = "patch";   % Choice between "patch" and "belt"
+flags.E_shape         = "rectangle"; % Choice between "circle" and "rectangle"
 flags.E_dia           = 10;       % Diameter of electrode in mm (for circle) / 22
 flags.E_width         = 20;       % Width  of electrode in mm (for rectangle) / 22
 flags.E_height        = 17;       % Height of electrode in mm (for rectangle / 29
 flags.gap_width       = 20;   % Gap between electrodes horizontally in mm (edge-edge) (for patch) %2.5 / 46.675
 flags.gap_height      = 20;   % Gap between electrodes vertically in mm (edge-edge) (for patch) %2.5 / 32.3875
-flags.E_count         = [16, 16];     % Column vector with number of electrodes per row in each column (for belt), or matrix of how many rows and columns (for patch)
+flags.E_count         = [4,4];     % Column vector with number of electrodes per row in each column (for belt), or matrix of how many rows and columns (for patch)
 flags.equal_space     = 1;        % If the electrodes should be equally spaced (1) or start at the armpit and "rolled" on like GE (0)
 flags.E_space         = 25;        % Edge-to-edge spacing between electrodes in mm for unequal belt spacing
 
