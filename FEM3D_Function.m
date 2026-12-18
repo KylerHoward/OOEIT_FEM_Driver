@@ -189,8 +189,8 @@ function [nodes, n_bframes, flags] = FEM3D_Function(filepath, filename, sbj_name
             % Update labels (BACKWARDS) to match assigning conds
             labels(labels==3) = 5;
             labels(labels==2) = 3;
-        else % UNIFORM MESH CASE
-            organ_connects.soft_tissue = connectivity(labels==2, :);
+        else % UNIFORM MESH CASE, doesn't matter what label number it is
+            organ_connects.soft_tissue = connectivity;
             organ_connects.heart       = [];
             organ_connects.trachea     = [];
             organ_connects.esophagus   = [];
@@ -584,11 +584,6 @@ function [nodes, n_bframes, flags] = FEM3D_Function(filepath, filename, sbj_name
             if flags.verbose == 1
                 fprintf("      It took %.2f seconds to assign conductivities\n", sigma_time)
             end
-
-            % organ_faces.left_lung  = lung_split.left_faces;
-            % organ_faces.right_lung = lung_split.right_faces;
-            % organ_nodes.left_lung  = lung_split.left_nodes;
-            % organ_nodes.right_lung = lung_split.right_nodes;
             
             % Plot the ground truth images at each row
             if size(unique(labels),1) == 1 % Only use the scatter method for meshes with no organ definitions

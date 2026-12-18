@@ -62,7 +62,7 @@ flags.permutations = {{10, 0.125, 0.000};... Regular Baby Inspiration
 
 % Conductivity Settings
 flags.set_complex       = 0; % Choice of complex (1) or real (0) conductivities
-flags.const_body        = 0; % Decide if you want a solid/constant body (1) or not (0)
+flags.const_body        = 0; % Decide if you want a solid/constant body, and if so what value (default 0.4). (0) for not constant. Default is 0.
 flags.do_conditions     = 1; % Decide if you want to run multiple conditions (1), or just the programed condition below (0)
     flags.max_inspiration   = 0.5; % Decide if the lungs should be at inspiration (1), expiration (0), or somewhere in-between. Also controls esoph in esoph_intubate.
     flags.cardiac_cycle     = 1;   % Decide if the heart should be at diastole (1), systole (0), or somewhere in-between

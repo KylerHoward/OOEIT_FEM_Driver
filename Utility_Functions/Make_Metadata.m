@@ -60,7 +60,7 @@ function metadata = Make_Metadata(type)
     metadata.descriptions.flags.permutations    = "Cell array, where each cell contains its own permutation settings in the order of {num_perm, lung_range, esoph_range}.";
     
     metadata.descriptions.flags.set_complex     = "Choice of complex (1) or real (0) conductivities. Default is 1.";
-    metadata.descriptions.flags.const_body      = "Decide if you want a solid/constant body (1) or not (0). Default is 0.";
+    metadata.descriptions.flags.const_body      = "Decide if you want a solid/constant body, and if so what value (default 0.4). (0) for not constant. Default is 0";
     metadata.descriptions.flags.do_conditions   = "Decide if you want to run multiple conditions (1), or just the programed condition below (0).";
     metadata.descriptions.flags.max_inspiration = "Decide if the lungs should be at inspiration (1), expiration (0), or somewhere in-between. Default is 0.5. Also controls esoph in esoph_intubate.";
     metadata.descriptions.flags.cardiac_cycle   = "Decide if the heart should be at diastole (1), systole (0), or somewhere in-between.";
