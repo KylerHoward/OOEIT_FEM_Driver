@@ -185,7 +185,7 @@ function [sigma, lung_split] = Assign_Conductivities(nodes, connectivity, labels
 
         % Plot full lung and heart statistics
         frames = [min_blood, max_insp, max_blood]; % Automatically set frames to put a vertical line on
-        % frames = [20, 30, 42]; % Set specific frames to put a vertical line on
+        frames = [10, 33, 42]; % Set specific frames to put a vertical line on
         Plot_Lung_Heart_Stats(nframes, conds, lung_cond, blood_cond, heart_cond, flags, frames)
     end
     
@@ -280,6 +280,39 @@ function [sigma, lung_split] = Assign_Conductivities(nodes, connectivity, labels
         esophagus_val   = real(esophagus_val);
         heart_val       = real(heart_val);
     end
+
+    if flags.num_breaths == 7
+        old_llung = left_lung_val;
+        old_rlung = right_lung_val;
+        old_esoph = esophagus_val;
+        fprintf(2, "      RUNNING MULTIPLE BREATHS\n")
+        %% Multiple breath stuff
+        inc_fun = (1./(1+exp(-.9*((1:8) - 4))));
+        dec_fun = (1./(1+exp(.9*((1:8) - 4))));
+        figure();
+        left_lung_val(1:69)    = lung_tissue_cond(1:69);
+        left_lung_val(70:77)   = lung_tissue_cond(70:77).*dec_fun + old_llung(70:77).*inc_fun;
+        left_lung_val(145:152) = old_llung(145:152).*dec_fun + lung_tissue_cond(145:152).*inc_fun;
+        left_lung_val(153:188) = lung_tissue_cond(153:188);
+        left_lung_val(189:196) = lung_tissue_cond(189:196).*dec_fun + old_llung(189:196).*inc_fun;
+        subplot(3,1,1); 
+        hold on; plot(left_lung_val(:),'Color',[0,0,1]); xline([38,96,173,250]); title("Intubation Test"); ylabel(sprintf("Left Lung\nConductivity (S/m)"))
+    
+        right_lung_val(1:69)     = lung_tissue_cond(1:69);
+        right_lung_val(70:77)    = lung_tissue_cond(70:77).*dec_fun + old_rlung(70:77).*inc_fun;
+        right_lung_val(88:95)    = old_rlung(88:95).*dec_fun + lung_tissue_cond(88:95).*inc_fun;
+        right_lung_val(96:134)   = lung_tissue_cond(96:134);
+        right_lung_val(135:142)  = lung_tissue_cond(135:142).*dec_fun + old_rlung(135:142).*inc_fun;
+        right_lung_val(143:end)  = old_rlung(143:end);
+        subplot(3,1,2); plot(right_lung_val(:),'Color',[0,0.5,0.75]); xline([38,96,173,250]); ylabel(sprintf("Right Lung\nConductivity (S/m)"))
+    
+        esophagus_val(12:19) = old_esoph(12:19).*dec_fun + old_llung(12:19).*inc_fun;
+        esophagus_val(19:58) = old_llung(19:58);
+        esophagus_val(59:66) = old_llung(59:66).*dec_fun + old_esoph(59:66).*inc_fun;
+        subplot(3,1,3); plot(esophagus_val(:), 'r'); xline([38,96,173,250]); ylabel(sprintf("Esophagus\nConductivity (S/m)"))
+    end
+    %%
+
     clear background_cond background_cond_range background_susc background_susc_range background_cond_pm background_susc_pm...
           lung_cond lung_cond_range lung_susc lung_susc_range left_lung_cond_pm left_lung_susc_pm right_lung_cond_pm right_lung_susc_pm...
           trachea_cond trachea_cond_range trachea_susc trachea_susc_range trachea_cond_pm trachea_susc_pm...
@@ -433,9 +466,10 @@ function [sigma, lung_split] = Assign_Conductivities(nodes, connectivity, labels
     sigma = cell2mat(sigma);
 
     % Set constant if wanted
-    if flags.const_body == 1
+    if flags.const_body ~= 0
         % Find all nodes that are not background
-        sigma(~(real(sigma) == 0 & imag(sigma) == 0)) = cond_vals{4};
+        % sigma(~(real(sigma) == 0 & imag(sigma) == 0)) = cond_vals{4};
+        sigma(~(real(sigma) == 0 & imag(sigma) == 0)) = flags.const_body;
     end
 
     assign_stop = toc(assign_start);

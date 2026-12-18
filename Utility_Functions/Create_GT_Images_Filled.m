@@ -4,7 +4,6 @@ function sigma_GT = Create_GT_Images_Filled(nodes, organ_faces, organ_nodes, lun
     organ_faces = rmfield(organ_faces,'surface');
     organ_faces.surface = temp;
 
-
     frame = 1;
 
     % Find the z heights of each electrode and sort them by rows
@@ -50,6 +49,23 @@ function sigma_GT = Create_GT_Images_Filled(nodes, organ_faces, organ_nodes, lun
         end
     end
 
+    % Replace all NaNs in the other organs with the constant value in the constant body simulations
+    if flags.const_body ~= 0
+        for row = 1:length(E_heights)
+            for c = 2:size(plot_sigma{row}, 2)                
+                % Find the constant value
+                C     = plot_sigma{row}(:,c);
+                valid = cellfun(@(x) ~isempty(x) && ~isnan(x), C);
+                value = C{find(valid, 1)};
+                
+                % Replace NaNs
+                idx                  = cellfun(@(x) ~isempty(x) && isnan(x), C);
+                C(idx)               = {value};
+                plot_sigma{row}(:,c) = C;
+            end
+        end
+    end
+
     % % Find electrode heights, and put each of these in Sigma_GT
     % sigma_GT{1} = PrepOrgans(organ_faces, organ_nodes, nodes, sigma, T5);
     % sigma_GT{2} = PrepOrgans(organ_faces, organ_nodes, nodes, sigma, T8);
@@ -86,6 +102,21 @@ function sigma_GT = Create_GT_Images_Filled(nodes, organ_faces, organ_nodes, lun
             else
                 sig_min = 0 + 0*1i;
                 sig_max = 0.8 + 0.8*1i;
+            end
+
+            % Check if we're ever above/below sig_min/sig_max
+            over  = zeros(2,1);
+            under = zeros(2,1);    
+            for row = 1:length(E_heights)       
+                C          = cell2mat(plot_sigma{row}(:,2:end));
+                over(row)  = any(C>sig_max);
+                under(row) = any(C<sig_min);
+            end
+            if any(over)
+                fprintf(2,"Conductivity values are higher than set color range\n")
+            end
+            if any(under)
+                fprintf(2,"Conductivity values are lower than set color range\n")
             end
         else
             allVals = [];
